@@ -1,20 +1,8 @@
 import { motion, useReducedMotion } from 'framer-motion'
-import { ArrowRight, Github, Linkedin, MousePointer2 } from 'lucide-react'
-import { SceneContainer } from '../three/SceneContainer'
+import { ArrowRight, MousePointer2 } from 'lucide-react'
+import { TiltPhotoCard } from '../ui/TiltPhotoCard'
+import { TechMarquee } from '../ui/TechMarquee'
 import { useLanguage } from '../../lib/i18n'
-
-const SOCIALS = [
-  {
-    label: 'GitHub (link coming soon)',
-    href: 'https://github.com/Awanskuy',
-    Icon: Github,
-  },
-  {
-    label: 'LinkedIn (link coming soon)',
-    href: '#',
-    Icon: Linkedin,
-  },
-]
 
 function scrollToId(id: string, e: React.MouseEvent) {
   e.preventDefault()
@@ -118,60 +106,28 @@ export function Hero() {
               {t('hero.ctaConnect')}
             </a>
           </motion.div>
-
-          <motion.div
-            variants={item}
-            className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-4 border-t border-white/[0.06] pt-7"
-          >
-            <p className="flex items-center gap-2.5 text-sm text-white/60">
-              <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70" />
-                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
-              </span>
-              {t('hero.available')}
-            </p>
-            <div className="flex items-center gap-2">
-              {SOCIALS.map(({ label, href, Icon }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={label}
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-surface/60 text-white/60 transition-all duration-200 hover:border-glow/40 hover:text-white"
-                >
-                  <Icon size={17} aria-hidden="true" />
-                </a>
-              ))}
-            </div>
-          </motion.div>
         </motion.div>
 
-        {/* ── Right: 3D composition ── */}
+        {/* ── Right: floating portrait card ── */}
         <motion.div
           initial={{ opacity: 0, scale: reduced ? 1 : 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.1, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
-          className="order-first lg:order-none"
+          className="relative order-first flex justify-center lg:order-none lg:justify-end lg:pr-10"
         >
-          <SceneContainer />
-          <p className="mt-5 text-center font-mono text-[10px] tracking-[0.35em] text-white/30 uppercase">
-            AWAN.AMIN / Creative Development
-          </p>
+          <motion.div
+            initial={{ opacity: 0, y: reduced ? 0 : 24, rotate: reduced ? 0 : -6 }}
+            animate={{ opacity: 1, y: 0, rotate: -3 }}
+            transition={{ duration: 0.9, delay: 0.9, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <TiltPhotoCard />
+          </motion.div>
         </motion.div>
       </div>
 
-      {/* ── Scroll indicator ── */}
-      <div
-        className="absolute bottom-7 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 sm:flex"
-        aria-hidden="true"
-      >
-        <span className="font-mono text-[10px] tracking-[0.3em] text-white/30 uppercase">
-          {t('hero.scroll')}
-        </span>
-        <span className="relative h-9 w-5 overflow-hidden rounded-full border border-white/15">
-          <span className="scroll-dot" />
-        </span>
+      {/* ── Full-width sliding tech stack strip ── */}
+      <div className="absolute inset-x-0 bottom-0 z-10 pb-6">
+        <TechMarquee />
       </div>
     </section>
   )

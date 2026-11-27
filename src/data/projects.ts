@@ -134,14 +134,14 @@ export const projects: Project[] = [
   {
     id: 'event-ticketing',
     number: '02',
-    title: 'Event Ticketing System',
+    title: 'KARCIS',
     category: {
       en: 'Full-Stack Web Development',
       id: 'Pengembangan Web Full-Stack',
     },
     description: {
-      en: 'A web-based event management and ticketing application serving event organizers, administrators, and users.',
-      id: 'Aplikasi manajemen dan tiket acara berbasis web yang melayani penyelenggara acara, admin, dan pengguna.',
+      en: 'A Laravel-based event ticketing system for managing events, bookings, and attendance across organizers, administrators, and users.',
+      id: 'Sistem ticketing event berbasis Laravel untuk mengelola acara, pemesanan tiket, dan kehadiran bagi penyelenggara, admin, dan pengguna.',
     },
     tech: [
       'Laravel',

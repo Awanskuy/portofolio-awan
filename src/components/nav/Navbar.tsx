@@ -40,9 +40,9 @@ export function Navbar({ activeSection }: { activeSection: string }) {
             type="button"
             onClick={() => go('home')}
             className="font-display text-lg font-bold tracking-tight"
-            aria-label="AWAN.AMIN — Home"
+            aria-label="NASYWAN.AMIN — Home"
           >
-            AWAN<span className="text-glow">.AMIN</span>
+            NASYWAN<span className="text-glow">.AMIN</span>
           </button>
 
           {/* Desktop links */}
@@ -55,19 +55,19 @@ export function Navbar({ activeSection }: { activeSection: string }) {
                     type="button"
                     onClick={() => go(item.id)}
                     aria-current={active ? 'true' : undefined}
-                    className={`relative rounded-md px-3 py-2 text-sm transition-colors duration-200 ${
+                    className={`group relative rounded-md px-3 py-2 text-sm transition-colors duration-200 ${
                       active
                         ? 'text-white'
                         : 'text-white/55 hover:text-white'
                     }`}
                   >
                     {t(item.labelKey)}
-                    {active && (
-                      <span
-                        className="absolute inset-x-3 -bottom-px h-px bg-gradient-to-r from-electric via-glow to-violet"
-                        aria-hidden="true"
-                      />
-                    )}
+                    <span
+                      className={`absolute inset-x-3 -bottom-px h-px origin-left bg-gradient-to-r from-electric via-glow to-violet transition-transform duration-300 ${
+                        active ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
+                      }`}
+                      aria-hidden="true"
+                    />
                   </button>
                 </li>
               )

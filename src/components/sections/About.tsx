@@ -1,7 +1,8 @@
 import { motion, useInView } from 'framer-motion'
-import { MapPin, UserRound } from 'lucide-react'
+import { GraduationCap, MapPin, UserRound, type LucideIcon } from 'lucide-react'
 import { useRef } from 'react'
 import { useLanguage } from '../../lib/i18n'
+import { profile } from '../../data/profile'
 import { SectionHeading } from '../ui/SectionHeading'
 
 /**
@@ -13,9 +14,15 @@ export function About() {
   const ref = useRef<HTMLDivElement>(null)
   const inView = useInView(ref, { once: true, margin: '-80px' })
 
-  const facts = [
-    { label: t('about.fact.location'), value: t('about.location'), Icon: MapPin },
-    { label: t('about.fact.field'), value: 'Web & AI', Icon: UserRound },
+  const facts: { label: string; value: string; hint?: string; Icon: LucideIcon }[] = [
+    { label: t('about.fact.location'), value: profile.location, Icon: MapPin },
+    { label: t('about.fact.field'), value: 'Web, AI & Digital Business', Icon: UserRound },
+    {
+      label: t('about.fact.education'),
+      value: t('about.education'),
+      hint: t('about.educationSchool'),
+      Icon: GraduationCap,
+    },
   ]
 
   return (
@@ -50,10 +57,21 @@ export function About() {
                 }}
               >
                 <div className="flex flex-col items-center gap-3 text-white/25">
-                  <UserRound size={64} strokeWidth={1} aria-hidden="true" />
-                  <span className="px-6 text-center font-mono text-[10px] tracking-[0.25em] uppercase">
-                    {t('about.photoNote')}
-                  </span>
+                  {profile.photo ? (
+                    <img
+                      src={profile.photo}
+                      alt={profile.name}
+                      loading="lazy"
+                      className="absolute inset-0 h-full w-full object-cover"
+                    />
+                  ) : (
+                    <>
+                      <UserRound size={64} strokeWidth={1} aria-hidden="true" />
+                      <span className="px-6 text-center font-mono text-[10px] tracking-[0.25em] uppercase">
+                        {t('about.photoNote')}
+                      </span>
+                    </>
+                  )}
                 </div>
                 <div
                   className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-surface to-transparent"
@@ -61,22 +79,22 @@ export function About() {
                 />
               </div>
               <figcaption className="sr-only">
-                {t('about.photoNote')}
+                {profile.photo ? profile.name : t('about.photoNote')}
               </figcaption>
             </figure>
 
             {/* Identity + facts */}
             <div>
               <p className="label-mono mb-4">{t('about.role')}</p>
-              <h3 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
-                Awan Amin
+              <h3 className="font-display text-2xl font-bold tracking-tight text-balance sm:text-3xl">
+                {profile.name}
               </h3>
               <p className="mt-5 max-w-lg text-base leading-relaxed text-white/55">
                 {t('about.bio')}
               </p>
 
-              <dl className="mt-9 grid grid-cols-1 gap-4 sm:grid-cols-3">
-                {facts.map(({ label, value, Icon }) => (
+              <dl className="mt-9 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                {facts.map(({ label, value, hint, Icon }) => (
                   <div
                     key={label}
                     className="rounded-xl border border-white/[0.06] bg-surface/40 p-5"
@@ -86,6 +104,11 @@ export function About() {
                       {label}
                     </dt>
                     <dd className="text-sm font-semibold text-white/85">{value}</dd>
+                    {hint && (
+                      <dd className="mt-1 text-xs leading-relaxed text-white/40">
+                        {hint}
+                      </dd>
+                    )}
                   </div>
                 ))}
                 <div className="rounded-xl border border-emerald-400/15 bg-emerald-400/[0.06] p-5">

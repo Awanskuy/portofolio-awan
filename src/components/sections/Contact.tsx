@@ -2,6 +2,7 @@ import { motion, useInView, useReducedMotion } from 'framer-motion'
 import { Mail, MapPin } from 'lucide-react'
 import { useRef } from 'react'
 import { useLanguage } from '../../lib/i18n'
+import { isPlaceholderEmail, profile } from '../../data/profile'
 import { SectionHeading } from '../ui/SectionHeading'
 
 /** Contact section with placeholder contact details (no invented info). */
@@ -49,22 +50,22 @@ export function Contact() {
             className="mt-4 flex flex-col items-center gap-8"
           >
             <a
-              href="mailto:email@placeholder.com"
+              href={`mailto:${profile.email}`}
               className="group flex items-center gap-4 rounded-full border border-white/10 bg-surface/50 px-7 py-4 text-base font-medium text-white/80 transition-all duration-300 hover:border-glow/40 hover:text-white"
             >
               <Mail size={18} aria-hidden="true" className="text-glow" />
-              {t('contact.emailPlaceholder')}
-              <span
-                className="font-mono text-[10px] tracking-widest text-white/30 uppercase"
-              >
-                (placeholder)
-              </span>
+              {profile.email}
+              {isPlaceholderEmail && (
+                <span className="font-mono text-[10px] tracking-widest text-white/30 uppercase">
+                  (placeholder)
+                </span>
+              )}
             </a>
 
             <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm text-white/45">
               <span className="flex items-center gap-2">
                 <MapPin size={15} aria-hidden="true" className="text-glow/70" />
-                {t('about.location')}
+                {profile.location}
               </span>
               <span className="h-3 w-px bg-white/15" aria-hidden="true" />
               <span className="flex items-center gap-2">

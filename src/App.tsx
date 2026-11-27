@@ -8,6 +8,7 @@ import { SkillsSection } from './components/sections/SkillsSection'
 import { JourneySection } from './components/sections/JourneySection'
 import { Contact } from './components/sections/Contact'
 import { Footer } from './components/sections/Footer'
+import { CustomCursor } from './components/ui/CustomCursor'
 
 const SECTION_IDS = [
   "home",
@@ -46,6 +47,7 @@ export default function App() {
   return (
     <LanguageContext.Provider value={{ lang, setLang, t }}>
       <div className="min-h-screen overflow-x-clip bg-midnight text-white">
+        <CustomCursor />
         <Navbar activeSection={activeSection} />
 
         <main>

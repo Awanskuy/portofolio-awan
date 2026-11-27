@@ -50,6 +50,20 @@
       transition-duration: 0.01ms !important;
     }
   }
+
+  /* Native cursor is replaced by <CustomCursor /> on fine pointers.
+     Text fields keep the native caret cursor for usability. */
+  @media (pointer: fine) {
+    html.has-custom-cursor,
+    html.has-custom-cursor * {
+      cursor: none;
+    }
+
+    html.has-custom-cursor input,
+    html.has-custom-cursor textarea {
+      cursor: text;
+    }
+  }
 }
 
 /* ── Reusable component styles ───────────────────────────────────── */
@@ -116,23 +130,17 @@
     }
   }
 
-  /* Scroll indicator dot */
-  .scroll-dot {
-    @apply absolute left-1/2 top-3 h-1 w-1 -translate-x-1/2 rounded-full bg-white;
-    animation: scroll-dot 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  /* Infinite tech-logo marquee — inner track duplicated for a seamless loop */
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
   }
 
-  @keyframes scroll-dot {
-    0% {
-      opacity: 0;
-      transform: translate(-50%, 0);
-    }
-    40% {
-      opacity: 1;
-    }
-    100% {
-      opacity: 0;
-      transform: translate(-50%, 1.25rem);
-    }
+  .animate-marquee {
+    animation: marquee 30s linear infinite;
   }
 }

@@ -1,10 +1,10 @@
-import type { ReactNode } from 'react'
+import type { ReactNode } from "react";
 
 interface SectionHeadingProps {
-  index: string
-  eyebrow: string
-  title: string
-  children?: ReactNode
+  index: string;
+  eyebrow: string;
+  title: string;
+  children?: ReactNode;
 }
 
 /**
@@ -35,5 +35,5 @@ export function SectionHeading({
         aria-hidden="true"
       />
     </header>
-  )
+  );
 }

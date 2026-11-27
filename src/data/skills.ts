@@ -5,9 +5,11 @@ import {
   BrainCircuit,
   Braces,
   ChartScatter,
+  Cloud,
   Code,
   Database,
   FileCode,
+  FileSpreadsheet,
   FlaskConical,
   Globe,
   GitCommit,
@@ -16,6 +18,7 @@ import {
   Monitor,
   Package,
   Server,
+  Table2,
   TerminalSquare,
   Zap,
 } from 'lucide-react'
@@ -116,7 +119,11 @@ export const skillCategories: SkillCategory[] = [
       en: 'Relational data modeling and query work behind the application projects.',
       id: 'Pemodelan data relasional dan pekerjaan query di balik proyek aplikasi.',
     },
-    skills: [{ name: 'MySQL', icon: Database, status: 'used' }],
+    skills: [
+      { name: 'MySQL', icon: Database, status: 'used' },
+      { name: 'SQL', icon: Table2, status: 'used' },
+      { name: 'Supabase', icon: Cloud, status: 'used' },
+    ],
   },
   {
     id: 'tools',
@@ -132,6 +139,7 @@ export const skillCategories: SkillCategory[] = [
       { name: 'GitHub', icon: Github, status: 'used' },
       { name: 'Visual Studio Code', icon: Monitor, status: 'used' },
       { name: 'Streamlit', icon: FlaskConical, status: 'used' },
+      { name: 'Microsoft Office', icon: FileSpreadsheet, status: 'used' },
     ],
   },
 ]

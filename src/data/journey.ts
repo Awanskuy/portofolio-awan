@@ -1,10 +1,11 @@
 import type { LucideIcon } from 'lucide-react'
 import {
-  Atom,
   BrainCircuit,
   GraduationCap,
-  Rocket,
+  Landmark,
   Server,
+  Store,
+  Ticket,
 } from 'lucide-react'
 import type { ProjectAccent } from './projects'
 
@@ -35,10 +36,10 @@ export const journeyMilestones: JourneyMilestone[] = [
     number: '01',
     title: { en: 'Academic Foundation', id: 'Landasan Akademik' },
     description: {
-      en: 'Building a foundation in Information Systems, programming, databases, and software development through academic learning.',
-      id: 'Membangun landasan dalam Sistem Informasi, pemrograman, basis data, dan pengembangan perangkat lunak melalui pembelajaran akademik.',
+      en: 'Studying Informatics Engineering at UIN Sultan Maulana Hasanuddin Banten (2024–present) with a current GPA of 3.92, building foundations in programming, databases, and software development.',
+      id: 'Menempuh S1 Teknik Informatika di UIN Sultan Maulana Hasanuddin Banten (2024–sekarang) dengan IPK saat ini 3,92, membangun landasan dalam pemrograman, basis data, dan pengembangan perangkat lunak.',
     },
-    tech: ['Information Systems', 'Programming Fundamentals', 'SQL'],
+    tech: ['Python', 'SQL', 'Algorithms'],
     icon: GraduationCap,
     accent: 'electric',
   },
@@ -46,44 +47,72 @@ export const journeyMilestones: JourneyMilestone[] = [
     number: '02',
     title: { en: 'Web Development', id: 'Pengembangan Web' },
     description: {
-      en: 'Exploring backend and frontend development through PHP, MySQL, Laravel, and web application projects.',
-      id: 'Menjelajahi pengembangan backend dan frontend melalui PHP, MySQL, Laravel, dan proyek aplikasi web.',
+      en: 'Building full-stack web applications with Laravel, PHP, MySQL, React, and TypeScript — including SiRekJur and KARCIS, an event ticketing system.',
+      id: 'Membangun aplikasi web full-stack dengan Laravel, PHP, MySQL, React, dan TypeScript — termasuk SiRekJur dan KARCIS, sistem ticketing event.',
     },
-    tech: ['PHP', 'MySQL', 'Laravel', 'JavaScript'],
+    tech: ['Laravel', 'PHP', 'MySQL', 'React', 'TypeScript'],
     icon: Server,
     accent: 'violet',
   },
   {
     number: '03',
-    title: { en: 'Building Applications', id: 'Membangun Aplikasi' },
-    description: {
-      en: 'Developing practical applications, including SiRekJur and the Event Ticketing System, while learning application architecture, authentication, database management, and UI/UX.',
-      id: 'Mengembangkan aplikasi praktis, termasuk SiRekJur dan Event Ticketing System, sambil mempelajari arsitektur aplikasi, autentikasi, manajemen basis data, dan UI/UX.',
+    title: {
+      en: 'Hackathon Koperasi Desa (SIMKOPDES)',
+      id: 'Hackathon Koperasi Desa (SIMKOPDES)',
     },
-    tech: ['Laravel', 'MySQL', 'Authentication', 'UI/UX'],
-    icon: Rocket,
-    accent: 'electric',
-  },
-  {
-    number: '04',
-    title: { en: 'Exploring Artificial Intelligence', id: 'Menjelajahi Kecerdasan Buatan' },
     description: {
-      en: 'Exploring machine learning through Python, data preprocessing, model comparison, Random Forest, XGBoost, and hyperparameter optimization using Optuna.',
-      id: 'Menjelajahi machine learning melalui Python, pra-pemrosesan data, perbandingan model, Random Forest, XGBoost, dan optimasi hyperparameter menggunakan Optuna.',
+      en: 'Finalist in the top 100 teams. Designed and built a digital system concept to support village cooperative operations across Indonesia, including the UI and pitch deck.',
+      id: 'Finalis 100 tim terbaik. Merancang dan membangun konsep sistem digital untuk mendukung operasional koperasi desa di seluruh Indonesia, termasuk UI dan pitch deck.',
     },
-    tech: ['Python', 'Scikit-learn', 'XGBoost', 'Optuna', 'Streamlit'],
-    icon: BrainCircuit,
+    tech: ['Laravel', 'PostgreSQL'],
+    icon: Store,
     accent: 'cyan',
   },
   {
-    number: '05',
-    title: { en: 'Creative Development', id: 'Pengembangan Kreatif' },
-    description: {
-      en: 'Expanding frontend development skills through React, TypeScript, modern UI engineering, interactive animations, and Three.js.',
-      id: 'Meluaskan keterampilan pengembangan frontend melalui React, TypeScript, rekayasa UI modern, animasi interaktif, dan Three.js.',
+    number: '04',
+    title: {
+      en: 'Hackathon Bank Indonesia',
+      id: 'Hackathon Bank Indonesia',
     },
-    tech: ['React', 'TypeScript', 'Three.js', 'Framer Motion'],
-    icon: Atom,
+    description: {
+      en: 'Finalist in the top 80 from thousands of participants. With the team, developed Ronda QRIS — an automated system to block merchants frequently used for online gambling transactions — and designed the UI and pitch deck.',
+      id: 'Finalis 80 besar dari ribuan peserta. Bersama tim mengembangkan Ronda QRIS — sistem otomatis untuk memblokir merchant yang sering digunakan dalam transaksi judi online — serta merancang UI dan pitch deck.',
+    },
+    tech: ['Python', 'Next.js', 'Neo4j', 'PostgreSQL', 'Redis'],
+    icon: Landmark,
+    accent: 'electric',
+  },
+  {
+    number: '05',
+    title: { en: 'Hackathon ITB', id: 'Hackathon ITB' },
+    description: {
+      en: 'Led the team in designing and building a war ticket booking system plus an event information app for upcoming concerts in Indonesia; handled full-stack development and the pitch deck.',
+      id: 'Memimpin tim dalam merancang dan membangun sistem booking tiket war serta aplikasi informasi event/konser yang akan datang di Indonesia; berperan sebagai full-stack developer dan penyusun pitch deck.',
+    },
+    tech: ['Laravel', 'MySQL'],
+    icon: Ticket,
     accent: 'violet',
+  },
+  {
+    number: '06',
+    title: {
+      en: 'AI & Creative Development',
+      id: 'AI & Pengembangan Kreatif',
+    },
+    description: {
+      en: 'Exploring machine learning with Python, Random Forest, XGBoost, and Optuna, while expanding frontend skills with React, TypeScript, and Three.js.',
+      id: 'Menjelajahi machine learning dengan Python, Random Forest, XGBoost, dan Optuna, sekaligus memperluas keterampilan frontend dengan React, TypeScript, dan Three.js.',
+    },
+    tech: [
+      'Python',
+      'Scikit-learn',
+      'XGBoost',
+      'Optuna',
+      'React',
+      'TypeScript',
+      'Three.js',
+    ],
+    icon: BrainCircuit,
+    accent: 'cyan',
   },
 ]
