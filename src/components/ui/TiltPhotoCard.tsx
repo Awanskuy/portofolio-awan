@@ -6,18 +6,9 @@ import {
   useReducedMotion,
   useSpring,
 } from 'framer-motion'
-import { Aperture, Sparkles } from 'lucide-react'
-
-/**
- * Auto-detects a personal photo dropped into `src/assets/` — e.g.
- * `photo.png`, `photo.jpg`, `photo.webp`. Until one exists, a monogram
- * placeholder is shown instead. No code change needed to swap it in.
- */
-const photoModules = import.meta.glob<string>(
-  '../../assets/photo.{png,jpg,jpeg,webp,avif}',
-  { eager: true, import: 'default' },
-)
-const photoSrc = Object.values(photoModules)[0]
+import { Aperture } from 'lucide-react'
+import { profile } from '../../data/profile'
+import { portraitSrc } from '../../data/photo'
 
 /**
  * Portrait card with a pointer-driven 3D tilt, a color aura + white glare
@@ -81,74 +72,15 @@ export function TiltPhotoCard() {
       />
 
       <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-surface/70 p-3.5 shadow-[0_30px_80px_-30px_rgb(37_99_235_/_0.55)] backdrop-blur-xl [transform-style:preserve-3d]">
-        {/* Photo / placeholder */}
+        {/* Photo */}
         <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-midnight">
-          {photoSrc ? (
-            <img
-              src={photoSrc}
-              alt="Portrait of Muhammad Nasywan Amin"
-              className="h-full w-full object-cover"
-              loading="eager"
-            />
-          ) : (
-            <div className="relative flex h-full w-full flex-col items-center justify-center gap-5 bg-gradient-to-br from-electric/45 via-surface to-violet/45">
-              <span
-                className="absolute inset-0 opacity-40"
-                style={{
-                  backgroundImage:
-                    'linear-gradient(rgb(255 255 255 / 0.04) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 0.04) 1px, transparent 1px)',
-                  backgroundSize: '24px 24px',
-                }}
-                aria-hidden="true"
-              />
-              {/* Floating sparkles */}
-              {!reduced && (
-                <>
-                  <motion.span
-                    className="absolute left-[18%] top-[22%] text-glow/80"
-                    animate={{ y: [0, -6, 0], opacity: [0.4, 1, 0.4] }}
-                    transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
-                    aria-hidden="true"
-                  >
-                    <Sparkles size={14} />
-                  </motion.span>
-                  <motion.span
-                    className="absolute right-[20%] top-[38%] text-violet/80"
-                    animate={{ y: [0, 7, 0], opacity: [0.9, 0.35, 0.9] }}
-                    transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut', delay: 0.8 }}
-                    aria-hidden="true"
-                  >
-                    <Sparkles size={11} />
-                  </motion.span>
-                  <motion.span
-                    className="absolute bottom-[26%] left-[26%] text-electric/80"
-                    animate={{ y: [0, -5, 0], opacity: [0.5, 1, 0.5] }}
-                    transition={{ duration: 3.6, repeat: Infinity, ease: 'easeInOut', delay: 1.6 }}
-                    aria-hidden="true"
-                  >
-                    <Sparkles size={12} />
-                  </motion.span>
-                </>
-              )}
-              <span
-                className="font-display text-7xl font-bold tracking-tight text-white/90"
-                style={reduced ? undefined : { transform: 'translateZ(46px)' }}
-              >
-                AA
-              </span>
-              <span
-                className="label-mono"
-                style={reduced ? undefined : { transform: 'translateZ(30px)' }}
-              >
-                NASYWAN.AMIN
-              </span>
-              <span className="absolute inset-x-6 bottom-7 text-center font-mono text-[10px] leading-relaxed tracking-[0.2em] text-white/30 uppercase">
-                // drop photo.png
-                <br />
-                // in src/assets
-              </span>
-            </div>
-          )}
+          <img
+            src={portraitSrc}
+            alt={`Portrait of ${profile.name}`}
+            className="h-full w-full object-cover"
+            loading="eager"
+            decoding="async"
+          />
 
           {/* Viewfinder corner brackets */}
           <span className="pointer-events-none absolute top-2.5 left-2.5 h-4 w-4 border-t-2 border-l-2 border-glow/60" aria-hidden="true" />
@@ -164,7 +96,7 @@ export function TiltPhotoCard() {
         >
           <div>
             <p className="font-display text-sm font-semibold sm:text-base">
-              Muhammad Nasywan Amin
+              {profile.name}
             </p>
             <p className="font-mono text-[10px] tracking-[0.25em] text-white/40 uppercase">
               Software Developer

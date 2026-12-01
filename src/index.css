@@ -100,19 +100,6 @@
     @apply bg-surface/50 backdrop-blur-md border border-white/[0.06];
   }
 
-  /* Circular 3D canvas container — reserved space, no layout shift */
-  .scene-viewport {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    max-width: 40rem;
-    pointer-events: none;
-  }
-
-  .scene-viewport canvas {
-    pointer-events: auto;
-  }
-
   /* Subtle 3D perspective for project cards */
   .tilt-perspective {
     perspective: 1200px;

@@ -1,8 +1,9 @@
 import { motion, useInView } from 'framer-motion'
-import { GraduationCap, MapPin, UserRound, type LucideIcon } from 'lucide-react'
+import { Award, GraduationCap, MapPin, UserRound, type LucideIcon } from 'lucide-react'
 import { useRef } from 'react'
 import { useLanguage } from '../../lib/i18n'
 import { profile } from '../../data/profile'
+import { aboutSrc } from '../../data/photo'
 import { SectionHeading } from '../ui/SectionHeading'
 
 /**
@@ -14,15 +15,18 @@ export function About() {
   const ref = useRef<HTMLDivElement>(null)
   const inView = useInView(ref, { once: true, margin: '-80px' })
 
+  const aboutPhoto = profile.photo || aboutSrc
+
   const facts: { label: string; value: string; hint?: string; Icon: LucideIcon }[] = [
     { label: t('about.fact.location'), value: profile.location, Icon: MapPin },
-    { label: t('about.fact.field'), value: 'Web, AI & Digital Business', Icon: UserRound },
+    { label: t('about.fact.field'), value: t('about.field'), Icon: UserRound },
     {
       label: t('about.fact.education'),
       value: t('about.education'),
       hint: t('about.educationSchool'),
       Icon: GraduationCap,
     },
+    { label: t('about.fact.gpa'), value: t('about.gpa'), Icon: Award },
   ]
 
   return (
@@ -56,30 +60,20 @@ export function About() {
                     'radial-gradient(120% 80% at 30% 20%, rgb(37 99 235 / 0.18), transparent 60%), radial-gradient(100% 80% at 80% 90%, rgb(139 92 246 / 0.16), transparent 60%), #111827',
                 }}
               >
-                <div className="flex flex-col items-center gap-3 text-white/25">
-                  {profile.photo ? (
-                    <img
-                      src={profile.photo}
-                      alt={profile.name}
-                      loading="lazy"
-                      className="absolute inset-0 h-full w-full object-cover"
-                    />
-                  ) : (
-                    <>
-                      <UserRound size={64} strokeWidth={1} aria-hidden="true" />
-                      <span className="px-6 text-center font-mono text-[10px] tracking-[0.25em] uppercase">
-                        {t('about.photoNote')}
-                      </span>
-                    </>
-                  )}
-                </div>
+                <img
+                  src={aboutPhoto}
+                  alt={`Portrait of ${profile.name}`}
+                  loading="lazy"
+                  decoding="async"
+                  className="absolute inset-0 h-full w-full object-cover"
+                />
                 <div
-                  className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-surface to-transparent"
+                  className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-midnight/70 to-transparent"
                   aria-hidden="true"
                 />
               </div>
               <figcaption className="sr-only">
-                {profile.photo ? profile.name : t('about.photoNote')}
+                {profile.name}
               </figcaption>
             </figure>
 
@@ -94,6 +88,18 @@ export function About() {
               </p>
 
               <dl className="mt-9 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div className="rounded-xl border border-emerald-400/15 bg-emerald-400/[0.06] p-5 sm:col-span-2">
+                  <dt className="mb-2 font-mono text-[10px] tracking-[0.25em] text-emerald-300/60 uppercase">
+                    {t('about.fact.status')}
+                  </dt>
+                  <dd className="flex items-center gap-2.5 text-sm font-semibold text-emerald-200/90">
+                    <span className="relative flex h-2 w-2" aria-hidden="true">
+                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
+                      <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+                    </span>
+                    {t('about.status')}
+                  </dd>
+                </div>
                 {facts.map(({ label, value, hint, Icon }) => (
                   <div
                     key={label}
@@ -111,14 +117,6 @@ export function About() {
                     )}
                   </div>
                 ))}
-                <div className="rounded-xl border border-emerald-400/15 bg-emerald-400/[0.06] p-5">
-                  <dt className="mb-2 font-mono text-[10px] tracking-[0.25em] text-emerald-300/60 uppercase">
-                    {t('about.fact.status')}
-                  </dt>
-                  <dd className="text-sm font-semibold text-emerald-200/90">
-                    {t('about.status')}
-                  </dd>
-                </div>
               </dl>
             </div>
           </div>

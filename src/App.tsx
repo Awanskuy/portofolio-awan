@@ -19,6 +19,19 @@ const SECTION_IDS = [
   "contact",
 ];
 
+const LANG_STORAGE_KEY = "portfolio.lang";
+
+/** Stored choice first, then the browser locale, then English. */
+function getInitialLanguage(): Language {
+  try {
+    const stored = window.localStorage.getItem(LANG_STORAGE_KEY);
+    if (stored === "en" || stored === "id") return stored;
+  } catch {
+    // Storage can be unavailable (private mode); fall back to the locale.
+  }
+  return window.navigator.language?.toLowerCase().startsWith("id") ? "id" : "en";
+}
+
 function useActiveSection(ids: string[]): string {
   const [active, setActive] = useState(ids[0]);
   useEffect(() => {
@@ -40,9 +53,18 @@ function useActiveSection(ids: string[]): string {
 }
 
 export default function App() {
-  const [lang, setLang] = useState<Language>("en");
+  const [lang, setLang] = useState<Language>(getInitialLanguage);
   const activeSection = useActiveSection(SECTION_IDS);
   const t = makeT(lang);
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    try {
+      window.localStorage.setItem(LANG_STORAGE_KEY, lang);
+    } catch {
+      // Persisting the preference is best-effort.
+    }
+  }, [lang]);
 
   return (
     <LanguageContext.Provider value={{ lang, setLang, t }}>
