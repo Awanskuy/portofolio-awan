@@ -90,13 +90,24 @@ If you move to a custom domain, update the absolute URLs in `index.html`,
 
 The output is a fully static site in `dist/`, so any static host works.
 
-**Vercel** — import the repo; the defaults are detected (build `npm run build`,
-output `dist`).
+- **Live:** https://portofolio-awan-kappa.vercel.app/
+- **Repository:** https://github.com/Awanskuy/portofolio-awan
 
-**Netlify** — build `npm run build`, publish directory `dist`.
+The Vercel project is connected to the `master` branch: **every push deploys
+automatically** to production. Each push also runs lint + build in GitHub
+Actions (`.github/workflows/ci.yml`).
 
-**GitHub Pages** — if the site is served from a subpath, set `base` in
-`vite.config.ts` (e.g. `base: '/repo-name/'`) before building.
+Manual deploy, if ever needed:
+
+```bash
+npx vercel deploy --prod --yes
+```
+
+Other hosts:
+
+- **Netlify** — build `npm run build`, publish directory `dist`.
+- **GitHub Pages** — if the site is served from a subpath, set `base` in
+  `vite.config.ts` (e.g. `base: '/repo-name/'`) before building.
 
 ## Accessibility & performance
 
